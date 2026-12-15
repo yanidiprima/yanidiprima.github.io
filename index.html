@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yanina Di Prima — Software Architect</title>
+  <meta name="description" content="Freelance Software Architect based in Buenos Aires. Java, React, and AI-augmented systems. Available remotely.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Light theme (default) ─────────────────────────── */
+    :root,
+    [data-theme="light"] {
+      --bg:          #F7F9FC;
+      --surface:     #FFFFFF;
+      --card:        #EEF2F8;
+      --card-hover:  #E4EAF4;
+      --border:      #D8E0EE;
+      --border-acc:  rgba(37, 99, 235, 0.22);
+
+      --blue:        #1D4ED8;
+      --blue-dim:    rgba(29, 78, 216, 0.08);
+      --blue-glow:   rgba(29, 78, 216, 0.22);
+      --violet:      #6D28D9;
+      --cyan:        #0E7490;
+      --green:       #047857;
+
+      --text:        #0F172A;
+      --text-sec:    #1E293B;
+      --text-muted:  #475569;
+      --text-dim:    #64748B;
+
+      --focus-ring:  #1D4ED8;
+      --shadow-sm:   0 1px 3px rgba(15,23,42,0.08), 0 1px 2px rgba(15,23,42,0.05);
+      --shadow-md:   0 4px 12px rgba(15,23,42,0.1);
+    }
+
+    /* ─── Dark theme ────────────────────────────────────── */
+    [data-theme="dark"] {
+      --bg:          #0C1220;
+      --surface:     #111827;
+      --card:        #161E2E;
+      --card-hover:  #1D2840;
+      --border:      #1E2D44;
+      --border-acc:  rgba(96, 165, 250, 0.25);
+
+      --blue:        #60A5FA;
+      --blue-dim:    rgba(96, 165, 250, 0.1);
+      --blue-glow:   rgba(96, 165, 250, 0.25);
+      --violet:      #A78BFA;
+      --cyan:        #22D3EE;
+      --green:       #34D399;
+
+      --text:        #F1F5F9;
+      --text-sec:    #CBD5E1;
+      --text-muted:  #94A3B8;
+      --text-dim:    #64748B;
+
+      --focus-ring:  #60A5FA;
+      --shadow-sm:   0 1px 3px rgba(0,0,0,0.3);
+      --shadow-md:   0 4px 16px rgba(0,0,0,0.4);
+    }
+
+    /* ─── Auto system preference ────────────────────────── */
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) {
+        --bg:          #0C1220;
+        --surface:     #111827;
+        --card:        #161E2E;
+        --card-hover:  #1D2840;
+        --border:      #1E2D44;
+        --border-acc:  rgba(96, 165, 250, 0.25);
+        --blue:        #60A5FA;
+        --blue-dim:    rgba(96, 165, 250, 0.1);
+        --blue-glow:   rgba(96, 165, 250, 0.25);
+        --violet:      #A78BFA;
+        --cyan:        #22D3EE;
+        --green:       #34D399;
+        --text:        #F1F5F9;
+        --text-sec:    #CBD5E1;
+        --text-muted:  #94A3B8;
+        --text-dim:    #64748B;
+        --focus-ring:  #60A5FA;
+        --shadow-sm:   0 1px 3px rgba(0,0,0,0.3);
+        --shadow-md:   0 4px 16px rgba(0,0,0,0.4);
+      }
+    }
+
+    /* ─── Fonts & tokens ─────────────────────────────────── */
+    :root {
+      --f-display: 'Outfit', sans-serif;
+      --f-body:    'Manrope', sans-serif;
+      --f-mono:    'JetBrains Mono', monospace;
+      --ease:      cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ─── Reset ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--f-body);
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.3s, color 0.3s;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* Dot grid background (decorative, hidden from AT) */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 0;
+      /* aria-hidden via pseudo-element, no AT impact */
+    }
+
+    /* ─── Skip link (a11y) ──────────────────────────────── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      z-index: 999;
+      padding: 0.6rem 1.2rem;
+      background: var(--blue);
+      color: #fff;
+      font-family: var(--f-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      border-radius: 0 0 4px 4px;
+      transition: top 0.15s;
+    }
+    .skip-link:focus {
+      top: 0;
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* ─── Screen-reader only ─────────────────────────────── */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    /* ─── Global focus indicator ─────────────────────────── */
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+    :focus:not(:focus-visible) { outline: none; }
+
+    /* ─── Reduced motion ─────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* ─── Nav ───────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 58px;
+      padding: 0 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid transparent;
+      transition: background 0.35s, border-color 0.35s, backdrop-filter 0.35s;
+    }
+    nav.scrolled {
+      background: rgba(247, 249, 252, 0.9);
+      border-color: var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    [data-theme="dark"] nav.scrolled {
+      background: rgba(12, 18, 32, 0.9);
+    }
+    .nav-logo {
+      font-family: var(--f-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--blue);
+      letter-spacing: 0.06em;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      font-family: var(--f-mono);
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      padding: 0.25rem 0;
+      border-bottom: 1px solid transparent;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus-visible { color: var(--text); border-color: var(--blue); }
+
+    /* Theme toggle */
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      border-radius: 50%;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      flex-shrink: 0;
+    }
+    .theme-btn:hover {
+      border-color: var(--blue);
+      background: var(--blue-dim);
+      transform: rotate(20deg);
+    }
+
+    /* ─── Hero ──────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 100px 2.5rem 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+      z-index: 1;
+    }
+    .hero-label {
+      font-family: var(--f-mono);
+      font-size: 0.7rem;
+      color: var(--blue);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease) 0.1s forwards;
+    }
+    .hero-label::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--blue);
+      flex-shrink: 0;
+      /* decorative line, no content needed */
+    }
+    .hero-name {
+      font-family: var(--f-display);
+      font-size: clamp(3.8rem, 9vw, 7.5rem);
+      font-weight: 800;
+      line-height: 0.93;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+      opacity: 0;
+      animation: fadeUp 0.9s var(--ease) 0.2s forwards;
+    }
+    .hero-name .accent { color: var(--blue); }
+    .hero-role {
+      font-family: var(--f-mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s var(--ease) 0.3s forwards;
+    }
+    .hero-role span { color: var(--violet); }
+    .hero-tagline {
+      font-family: var(--f-body);
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      font-weight: 400;
+      color: var(--text-sec);
+      max-width: 54ch;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.9s var(--ease) 0.4s forwards;
+    }
+    .hero-tagline strong { color: var(--text); font-weight: 600; }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s var(--ease) 0.5s forwards;
+    }
+    .btn-primary {
+      font-family: var(--f-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.8rem 1.8rem;
+      background: var(--blue);
+      color: #fff;
+      border: 2px solid var(--blue);
+      cursor: pointer;
+      border-radius: 3px;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: var(--violet);
+      border-color: var(--violet);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .btn-ghost {
+      font-family: var(--f-mono);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.8rem 1.8rem;
+      background: transparent;
+      color: var(--text-sec);
+      border: 2px solid var(--border);
+      cursor: pointer;
+      border-radius: 3px;
+      transition: color 0.2s, border-color 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--blue);
+      transform: translateY(-2px);
+    }
+    .hero-location {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      letter-spacing: 0.07em;
+      text-align: right;
+      opacity: 0;
+      animation: fadeIn 1.2s var(--ease) 0.8s forwards;
+    }
+    .hero-location .avail-tag {
+      display: block;
+      color: var(--green);
+      margin-bottom: 0.25rem;
+    }
+
+    /* ─── Shared section ─────────────────────────────────── */
+    .section {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 2.5rem;
+      z-index: 1;
+    }
+    .section-sep {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .section-label::after {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--blue);
+      opacity: 0.4;
+    }
+    .section-heading {
+      font-family: var(--f-display);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 3rem;
+    }
+
+    /* ─── Reveal ─────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+
+    /* ─── About ─────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-bio p {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text-sec);
+      line-height: 1.8;
+      margin-bottom: 1.1rem;
+    }
+    .about-bio p strong { color: var(--text); font-weight: 600; }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat {
+      background: var(--surface);
+      padding: 1.6rem;
+      transition: background 0.2s;
+    }
+    .stat:hover { background: var(--card); }
+    .stat-number {
+      font-family: var(--f-display);
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .stat-number span { color: var(--blue); }
+    .stat-label {
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ─── Stack ─────────────────────────────────────────── */
+    .stack-groups {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .stack-group {
+      background: var(--surface);
+      padding: 1.75rem 2rem;
+    }
+    .stack-group-name {
+      font-family: var(--f-mono);
+      font-size: 0.58rem;
+      font-weight: 500;
+      color: var(--violet);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .stack-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .chip {
+      font-family: var(--f-mono);
+      font-size: 0.65rem;
+      color: var(--text-sec);
+      padding: 0.28rem 0.65rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 3px;
+      letter-spacing: 0.03em;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+      cursor: default;
+    }
+    .chip:hover {
+      color: var(--blue);
+      border-color: var(--blue-glow);
+      background: var(--blue-dim);
+    }
+
+    /* ─── Projects ──────────────────────────────────────── */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .project-card {
+      background: var(--surface);
+      transition: background 0.25s;
+    }
+    .project-card:hover { background: var(--card); }
+
+    /* Toggle button replaces div for keyboard/AT access */
+    .project-toggle-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      padding: 2.25rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 2rem;
+      color: var(--text);
+      font-family: inherit;
+    }
+    .project-toggle-btn:hover .toggle-label { color: var(--blue); }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 0.65rem;
+    }
+    .project-index {
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+    }
+    .project-type {
+      font-family: var(--f-mono);
+      font-size: 0.58rem;
+      font-weight: 500;
+      color: var(--blue);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.55rem;
+      border: 1px solid var(--blue-glow);
+      background: var(--blue-dim);
+      border-radius: 2px;
+    }
+    .project-name {
+      font-family: var(--f-display);
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      line-height: 1.1;
+    }
+    .project-description {
+      font-size: 0.93rem;
+      font-weight: 400;
+      color: var(--text-sec);
+      line-height: 1.65;
+      max-width: 56ch;
+    }
+    .toggle-label {
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.4rem;
+      white-space: nowrap;
+      padding-top: 1.6rem;
+      transition: color 0.2s;
+    }
+    .toggle-arrow {
+      font-size: 1rem;
+      transition: transform 0.4s var(--ease);
+      display: inline-block;
+    }
+    .project-card.open .toggle-arrow { transform: rotate(180deg); }
+
+    .project-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.6s var(--ease);
+    }
+    .project-card.open .project-body { max-height: 900px; }
+    .project-body-inner {
+      padding: 0 2.5rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2.5rem;
+    }
+
+    /* Architecture diagram */
+    .arch-diagram {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .arch-title {
+      font-family: var(--f-mono);
+      font-size: 0.58rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+    .arch-layer {
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+    .arch-layer:last-child { border-bottom: none; }
+    .arch-layer-name {
+      font-family: var(--f-mono);
+      font-size: 0.52rem;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      padding: 0.8rem 0.7rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      background: var(--card);
+    }
+    .arch-layer-name.client { color: var(--cyan); }
+    .arch-layer-name.api    { color: var(--blue); }
+    .arch-layer-name.data   { color: var(--green); }
+    .arch-layer-name.infra  { color: #B45309; }
+    [data-theme="dark"] .arch-layer-name.infra { color: #FBBF24; }
+    .arch-layer-name.ai     { color: var(--violet); }
+    .arch-layer-techs {
+      padding: 0.55rem 0.7rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      align-items: center;
+    }
+    .arch-chip {
+      font-family: var(--f-mono);
+      font-size: 0.57rem;
+      color: var(--text-sec);
+      padding: 0.18rem 0.45rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    /* Highlights */
+    .highlights-title {
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .highlights-list { display: flex; flex-direction: column; gap: 0.6rem; }
+    .highlight-item { display: flex; gap: 0.7rem; align-items: flex-start; }
+    .highlight-bullet {
+      flex-shrink: 0;
+      margin-top: 0.52rem;
+      width: 4px;
+      height: 4px;
+      background: var(--blue);
+      border-radius: 50%;
+    }
+    .highlight-item p { font-size: 0.84rem; color: var(--text-sec); line-height: 1.6; }
+    .highlight-item strong { color: var(--text); font-weight: 600; }
+    .project-scale {
+      margin-top: 1.4rem;
+      padding: 0.7rem 0.9rem;
+      background: var(--blue-dim);
+      border: 1px solid var(--border-acc);
+      border-left: 2px solid var(--blue);
+      border-radius: 2px;
+    }
+    .project-scale p { font-family: var(--f-mono); font-size: 0.65rem; color: var(--text-sec); line-height: 1.6; }
+    .project-scale strong { color: var(--blue); }
+
+    /* ─── Contact ───────────────────────────────────────── */
+    #contact {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+    }
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .contact-heading {
+      font-family: var(--f-display);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+    .contact-heading span { color: var(--blue); }
+    .contact-sub { font-size: 0.98rem; color: var(--text-sec); line-height: 1.65; }
+    .contact-actions { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-email {
+      font-family: var(--f-mono);
+      font-size: 0.82rem;
+      color: var(--text);
+      padding: 1.2rem 1.4rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 3px;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-email:hover,
+    .contact-email:focus-visible {
+      border-color: var(--blue);
+      background: var(--blue-dim);
+      box-shadow: var(--shadow-md);
+    }
+    .contact-email .email-label {
+      font-size: 0.57rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.22rem;
+    }
+    .contact-email .arrow-icon {
+      color: var(--blue);
+      font-size: 1.1rem;
+      /* purely decorative — real link text is the email address */
+    }
+    .availability {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .avail-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 40%, transparent); }
+      50% { opacity: 0.8; box-shadow: 0 0 0 5px transparent; }
+    }
+
+    /* ─── Footer ────────────────────────────────────────── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 1.4rem 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer p { font-family: var(--f-mono); font-size: 0.58rem; color: var(--text-dim); letter-spacing: 0.06em; }
+
+    /* ─── Keyframes ─────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ─── Mobile ─────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 0 1.25rem; }
+      .nav-links { display: none; }
+      #hero { padding: 90px 1.25rem 70px; }
+      .hero-location { right: 1.25rem; bottom: 1.5rem; }
+      .section { padding: 4rem 1.25rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .stack-groups { grid-template-columns: 1fr; }
+      .project-toggle-btn { grid-template-columns: 1fr; }
+      .toggle-label { flex-direction: row; padding-top: 0; }
+      .project-body-inner { grid-template-columns: 1fr; gap: 1.75rem; }
+      .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip navigation (a11y: keyboard/screen reader users) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- NAV -->
+  <nav id="main-nav" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo" aria-label="Yanina Di Prima – home">ydp.dev</a>
+    <div class="nav-right">
+      <ul class="nav-links" role="list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button
+        class="theme-btn"
+        id="theme-toggle"
+        aria-label="Switch to dark mode"
+        title="Toggle color theme"
+      >🌙</button>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section id="hero" aria-labelledby="hero-name">
+      <p class="hero-label" aria-hidden="true">Software Architect · Freelance</p>
+      <h1 class="hero-name" id="hero-name">
+        Yanina<br>
+        <span class="accent">Di Prima</span>
+      </h1>
+      <p class="hero-role">
+        <span aria-hidden="true">→</span> Buenos Aires, Argentina
+      </p>
+      <p class="hero-tagline">
+        I design and build <strong>scalable systems</strong> — Java backends, React frontends, and <strong>AI-augmented pipelines</strong>. 9 years shipping production software from monolith blueprints to cloud-native SaaS platforms.
+      </p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-ghost">Get in Touch</a>
+      </div>
+      <p class="hero-location" aria-label="Location: Buenos Aires, Argentina. Available remotely.">
+        <span class="avail-tag" aria-hidden="true">◈ AVAILABLE REMOTELY</span>
+        Buenos Aires, Argentina
+      </p>
+    </section>
+
+    <hr class="section-sep" role="separator">
+
+    <!-- ABOUT -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <p class="section-label" aria-hidden="true">About</p>
+      <div class="about-grid">
+        <div class="about-bio reveal">
+          <h2 id="about-heading" class="sr-only">About Yanina Di Prima</h2>
+          <p>I'm a <strong>Software Architect</strong> with 9 years of experience across the full stack — from Spring Boot services and React interfaces to multi-tenant SaaS platforms at scale.</p>
+          <p>My work spans <strong>system design, cloud infrastructure, and agentic AI integration</strong>. I architect for the long term: strong foundations, clean boundaries between domains, and production-grade reliability from day one.</p>
+          <p>Recently I've been embedding AI into real products — not as surface features, but as structural components: RAG pipelines for internal document retrieval, agentic automation, and event-driven workflows augmented by LLMs.</p>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <dl class="about-stats" aria-label="Key statistics">
+            <div class="stat">
+              <dt class="stat-label">Years shipping</dt>
+              <dd class="stat-number">9<span>+</span></dd>
+            </div>
+            <div class="stat">
+              <dt class="stat-label">DDD modules built</dt>
+              <dd class="stat-number">14<span>+</span></dd>
+            </div>
+            <div class="stat">
+              <dt class="stat-label">Multi-tenant SaaS</dt>
+              <dd class="stat-number">3<span>×</span></dd>
+            </div>
+            <div class="stat">
+              <dt class="stat-label">RAG · Agents · LLMs</dt>
+              <dd class="stat-number">AI<span>↗</span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-sep" role="separator">
+
+    <!-- STACK -->
+    <section id="stack" class="section" aria-labelledby="stack-heading">
+      <p class="section-label" aria-hidden="true">Tech Stack</p>
+      <h2 id="stack-heading" class="section-heading reveal">What I build with</h2>
+      <div class="stack-groups" role="list" aria-label="Technology stack grouped by category">
+        <div class="stack-group reveal reveal-delay-1" role="listitem">
+          <h3 class="stack-group-name">Backend</h3>
+          <ul class="stack-chips" aria-label="Backend technologies" role="list">
+            <li class="chip">Java 21</li>
+            <li class="chip">Spring Boot 3</li>
+            <li class="chip">NestJS 10</li>
+            <li class="chip">Node.js</li>
+            <li class="chip">Prisma</li>
+            <li class="chip">Hibernate</li>
+            <li class="chip">Flyway</li>
+            <li class="chip">BullMQ</li>
+            <li class="chip">RabbitMQ</li>
+            <li class="chip">Keycloak</li>
+            <li class="chip">OAuth2 / OIDC</li>
+          </ul>
+        </div>
+        <div class="stack-group reveal reveal-delay-2" role="listitem">
+          <h3 class="stack-group-name">Frontend &amp; Mobile</h3>
+          <ul class="stack-chips" aria-label="Frontend and mobile technologies" role="list">
+            <li class="chip">React 19</li>
+            <li class="chip">Next.js 15</li>
+            <li class="chip">React Native</li>
+            <li class="chip">Expo</li>
+            <li class="chip">TanStack Query</li>
+            <li class="chip">Zustand</li>
+            <li class="chip">Vite</li>
+            <li class="chip">Turborepo</li>
+            <li class="chip">TypeScript 5</li>
+            <li class="chip">Zod</li>
+            <li class="chip">Playwright</li>
+          </ul>
+        </div>
+        <div class="stack-group reveal reveal-delay-1" role="listitem">
+          <h3 class="stack-group-name">Data &amp; Infrastructure</h3>
+          <ul class="stack-chips" aria-label="Data and infrastructure technologies" role="list">
+            <li class="chip">PostgreSQL 17</li>
+            <li class="chip">pgvector</li>
+            <li class="chip">Row-Level Security</li>
+            <li class="chip">Redis 7</li>
+            <li class="chip">Meilisearch</li>
+            <li class="chip">MinIO / S3</li>
+            <li class="chip">AWS ECS Fargate</li>
+            <li class="chip">Terraform</li>
+            <li class="chip">Docker</li>
+            <li class="chip">Kubernetes</li>
+            <li class="chip">GitHub Actions</li>
+          </ul>
+        </div>
+        <div class="stack-group reveal reveal-delay-2" role="listitem">
+          <h3 class="stack-group-name">AI &amp; Automation</h3>
+          <ul class="stack-chips" aria-label="AI and automation technologies" role="list">
+            <li class="chip">Anthropic Claude API</li>
+            <li class="chip">OpenAI Embeddings</li>
+            <li class="chip">Spring AI</li>
+            <li class="chip">RAG Pipelines</li>
+            <li class="chip">pgvector Search</li>
+            <li class="chip">Agentic Workflows</li>
+            <li class="chip">Claude Code Skills</li>
+            <li class="chip">MCP Servers</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-sep" role="separator">
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <p class="section-label" aria-hidden="true">Projects</p>
+      <h2 id="projects-heading" class="section-heading reveal">Selected work</h2>
+
+      <div class="projects-list" role="list">
+
+        <!-- PROJECT 1: IATURNA -->
+        <article class="project-card reveal" role="listitem">
+          <button
+            class="project-toggle-btn"
+            aria-expanded="false"
+            aria-controls="project-body-0"
+            id="project-btn-0"
+          >
+            <div>
+              <div class="project-meta">
+                <span class="project-index" aria-hidden="true">01</span>
+                <span class="project-type">SaaS · Healthcare &amp; Wellness</span>
+              </div>
+              <h3 class="project-name">Iaturna</h3>
+              <p class="project-description">Multi-tenant booking super-app for the wellness and healthcare verticals. Users manage relationships with multiple businesses — personal trainers, boutique gyms — from a single login.</p>
+            </div>
+            <div class="toggle-label" aria-hidden="true">
+              <span>Architecture</span>
+              <span class="toggle-arrow">↓</span>
+            </div>
+          </button>
+          <div
+            class="project-body"
+            id="project-body-0"
+            role="region"
+            aria-labelledby="project-btn-0"
+            hidden
+          >
+            <div class="project-body-inner">
+              <div>
+                <figure class="arch-diagram" aria-label="Iaturna architecture layers diagram" role="img">
+                  <figcaption class="arch-title">Architecture Layers</figcaption>
+                  <div class="arch-layer">
+                    <div class="arch-layer-name client">Client</div>
+                    <div class="arch-layer-techs">
+                      <span class="arch-chip">Next.js 15 (App Router)</span>
+                      <span class="arch-chip">React Native + Expo</span>
+                    </div>
+                  </div>
+                  <div class="arch-layer">
+                    <div class="arch-layer-name api">API</div>
+                    <div class="arch-layer-techs">
+                      <span class="arch-chip">NestJS 10</span>
+                      <span class="arch-chip">BullMQ</span>
+                      <span class="arch-chip">Meilisearch</span>
+                      <span class="arch-chip">SSE</span>
+                    </div>
+                  </div>
+                  <div class="arch-layer">
+                    <div class="arch-layer-name data">Data</div>
+                    <div class="arch-layer-techs">
+                      <span class="arch-chip">PostgreSQL 16 + RLS</span>
+                      <span class="arch-chip">Redis 7</span>
+                      <span class="arch-chip">Prisma</span>
+                    </div>
+                  </div>
+                  <div class="arch-layer">
+                    <div class="arch-layer-name infra">Infra</div>
+                    <div class="arch-layer-techs">
+                      <span class="arch-chip">AWS ECS Fargate</span>
+                      <span class="arch-chip">Terraform</span>
+                      <span class="arch-chip">Turborepo</span>
+                    </div>
+                  </div>
+                  <div class="arch-layer">
+                    <div class="arch-layer-name ai">AI</div>
+                    <div class="arch-layer-techs">
+                      <span class="arch-chip">Anthropic Claude API</span>
+                      <span class="arch-chip">Mercado Pago · Stripe</span>
+                    </div>
+                  </div>
+                </figure>
+              </div>
+              <div>
+                <h4 class="highlights-title">Architecture Highlights</h4>
+                <ul class="highlights-list" role="list">
+                  <li class="highlight-item">
+                    <span class="highlight-bullet" aria-hidden="true"></span>
+                    <p><strong>4-layer multi-tenant isolation</strong> — TenantContext → JWT claims → Prisma withTenant() → PostgreSQL RLS. Zero data bleed between tenants by design.</p>
+                  </li>
+                  <li class="highlight-item">
+                    <span class="highlight-bullet" aria-hidden="true"></span>
+                    <p><strong>Zero-overbooking booking engine</strong> — pessimistic locking (SELECT FOR UPDATE) with real-time slot updates via Server-Sent Events.</p>
+                  </li>
+                  <li class="highlight-item">
+                    <span class="highlight-bullet" aria-hidden="true"></span>
+                    <p><strong>Monorepo shared packages</strong> — @iaturna/types (Zod), @iaturna/core (cancellation, RRULE, pricing), @iaturna/ui (design system), @iaturna/db (Prisma).</p>
+                  </li>
+                  <li class="highlight-item">
+                    <span class="highlight-bullet" aria-hidden="true"></span>
+                    <p><strong>Payment resilience</strong> — idempotency keys on webhooks + automatic refund flows across Mercado Pago and Stripe adapters.</p>
+                  </li>
+                </ul>
+                <aside class="project-scale" aria-label="Project scale">
+                  <p><strong>Scale:</strong> Pre-seed funded · Closed beta targeting 70+ businesses across CABA / Rosario / Córdoba</p>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 2: HUMINTIA -->
+        <article class="project-card reveal reveal-delay-1" role="listitem">
+          <button
+            class="project-toggle-btn"
+            aria-expanded="false"
+            aria-controls="project-body-1"
+            id="project-btn-1"
+          >
+            <div>
+              <div class="project-meta">
+                <span class="project-index" aria-hidden="true">02</span>
+                <span class="project-type">SaaS · Enterprise RRHH</span>
+              </div>
+              <h3 class="project-name">Humintia</h3>
+              <p class="project-description">Full-featured human resources platform for Argentine SMBs. 14 DDD modules covering the complete HR lifecycle — from recruiting and onboarding to digital signatures and AI-assisted document retrieval.</p>
+            </div>
+            <div class="toggle-label" aria-hidden="true">
+              <span>Architecture</span>
+              <span class="toggle-arrow">↓</span>
+            </div>
+          </button>
+          <div
+            class="project-body"
+            id="project-body-1"
+            role="region"
+            aria-labelledby="project-btn-1"
+            hidden
+          >
+            <div class="project-body-inner">
+              <div>
+                <figure class="arch-diagram" aria-label="Humintia architecture layers diagram" role="img">
+                  <figcaption class="arch-title">Architecture Layers</figcaption>
+                  <div class="arch-layer">
+                    <div class="arch-layer-name client">Client</div>
+                    <div class="arch-layer-techs">
+                      <span class="arch-chip">React 19 + Vite</span>
+                      <span class="arch-chip">Material UI 6</span>
+                      <span class="arch-chip">TanStack Query 5</span>
+                    </div>
+                  </div>
+                  <div class="arch-layer">
+                    <div class="arch-layer-name api">API</div>
+                    <div class="arch-layer-techs">
+                      <span class="arch-chip">Spring Boot 3</span>
+                      <span class="arch-chip">Java 21</span>
+                      <span class="arch-chip">RabbitMQ</span>
+                      <span class="arch-chip">Keycloak 25</span>
+                    </div>
+                  </div>
+                  <div class="arch-layer">
+                    <div class="arch-layer-name data">Data</div>
+                    <div class="arch-layer-techs">
+                      <span class="arch-chip">PostgreSQL 17 + pgvector</span>
+                      <span class="arch-chip">Redis</span>
+                      <span class="arch-chip">MinIO</span>
+                      <span class="arch-chip">Envers</span>
+                    </div>
+                  </div>
+                  <div class="arch-layer">
+                    <div class="arch-layer-name infra">Infra</div>
+                    <div class="arch-layer-techs">
+                      <span class="arch-chip">Kubernetes</span>
+                      <span class="arch-chip">Docker</span>
+                      <span class="arch-chip">Testcontainers</span>
+                      <span class="arch-chip">Flyway</span>
+                    </div>
+                  </div>
+                  <div class="arch-layer">
+                    <div class="arch-layer-name ai">AI</div>
+                    <div class="arch-layer-techs">
+                      <span class="arch-chip">Spring AI + OpenAI</span>
+                      <span class="arch-chip">pgvector RAG</span>
+                      <span class="arch-chip">Tenant-scoped embeddings</span>
+                    </div>
+                  </div>
+                </figure>
+              </div>
+              <div>
+                <h4 class="highlights-title">Architecture Highlights</h4>
+                <ul class="highlights-list" role="list">
+                  <li class="highlight-item">
+                    <span class="highlight-bullet" aria-hidden="true"></span>
+                    <p><strong>Modular monolith with 14 bounded contexts</strong> — each following DDD layers (domain → application → infrastructure → api). Designed for microservice extraction when load justifies.</p>
+                  </li>
+                  <li class="highlight-item">
+                    <span class="highlight-bullet" aria-hidden="true"></span>
+                    <p><strong>Defense-in-depth multi-tenancy</strong> — 4 layers: TenantContext (JWT) → Hibernate @Filter → PostgreSQL RLS → immutable audit log. LGPD / Ley 25.326 compliant.</p>
+                  </li>
+                  <li class="highlight-item">
+                    <span class="highlight-bullet" aria-hidden="true"></span>
+                    <p><strong>Event-driven HR workflows</strong> — RabbitMQ with publish-after-commit, DLQ, and idempotent consumers for leave approval chains and onboarding sequences.</p>
+                  </li>
+                  <li class="highlight-item">
+                    <span class="highlight-bullet" aria-hidden="true"></span>
+                    <p><strong>AI document assistant</strong> — pgvector embeddings with tenant-scoped retrieval. 39 integration tests running against real Postgres 17 + pgvector + MinIO + RabbitMQ via Testcontainers.</p>
+                  </li>
+                </ul>
+                <aside class="project-scale" aria-label="Project scale">
+                  <p><strong>Scale:</strong> MVP complete · Kubernetes-ready · Designed for 1,000+ tenants in a single PostgreSQL instance</p>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="contact-inner">
+        <div class="reveal">
+          <h2 id="contact-heading" class="contact-heading">Let's build<br>something <span>solid</span>.</h2>
+          <p class="contact-sub">Available for freelance projects — architecture design, full-stack development, and AI integration. Based in Buenos Aires, working remotely worldwide.</p>
+        </div>
+        <div class="contact-actions reveal reveal-delay-2">
+          <a
+            href="mailto:yaninadiprima@gmail.com"
+            class="contact-email"
+            aria-label="Send email to yaninadiprima@gmail.com"
+          >
+            <div>
+              <span class="email-label">Email</span>
+              yaninadiprima@gmail.com
+            </div>
+            <span class="arrow-icon" aria-hidden="true">→</span>
+          </a>
+          <p class="availability">
+            <span class="avail-dot" role="img" aria-label="Green indicator"></span>
+            Available for new projects
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <p>© 2026 Yanina Di Prima · Software Architect</p>
+    <p>Buenos Aires, Argentina · Remote</p>
+  </footer>
+
+  <script>
+    // ── Theme toggle ─────────────────────────────────────────
+    const html    = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+
+    function applyTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      themeBtn.textContent   = theme === 'dark' ? '☀️' : '🌙';
+      themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      localStorage.setItem('theme', theme);
+    }
+
+    const stored      = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(stored || (prefersDark ? 'dark' : 'light'));
+
+    themeBtn.addEventListener('click', () => {
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    // Keep in sync if OS preference changes (and no stored override)
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+      if (!localStorage.getItem('theme')) applyTheme(e.matches ? 'dark' : 'light');
+    });
+
+    // ── Nav scroll ───────────────────────────────────────────
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // ── Scroll reveal ────────────────────────────────────────
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ── Project expand / collapse ────────────────────────────
+    document.querySelectorAll('.project-toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card     = btn.closest('.project-card');
+        const bodyId   = btn.getAttribute('aria-controls');
+        const body     = document.getElementById(bodyId);
+        const isOpen   = card.classList.contains('open');
+
+        // Close all
+        document.querySelectorAll('.project-card').forEach(c => {
+          c.classList.remove('open');
+          c.querySelector('.project-toggle-btn').setAttribute('aria-expanded', 'false');
+          const b = document.getElementById(c.querySelector('.project-toggle-btn').getAttribute('aria-controls'));
+          if (b) b.hidden = true;
+        });
+
+        // Open this one if it was closed
+        if (!isOpen) {
+          card.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+          body.hidden = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
